@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+</head>
+<body>
+  <form id="loginForm">
+    <input type="text" name="password" id="roots" placeholder="Enter password"/>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // get input value
+      const password = document.getElementById("roots").value;
+      const payLoad = { password };
+
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payLoad),
+        });
+
+        const data = await res.json();
+        alert(data.message || JSON.stringify(data));
+      } catch (err) {
+        console.error(err);
+        alert("Something went wrong!");
+      }
+    });
+  </script>
+</body>
+</html>
