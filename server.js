@@ -11,7 +11,7 @@ import bcrypt from "bcryptjs";
 import multer from "multer";
 import PG from "pg";
 
-import connectDB from "./Db/db.js";   // ✅ DB connection function
+import connectDB from "./Db/db.js";   
 import authRoutes from "./routes/auth.js";   // ✅ router file
 
 dotenv.config();
